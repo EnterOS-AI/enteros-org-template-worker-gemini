@@ -1,19 +1,21 @@
 name: CI
 
-# Ported from .github/workflows/ci.yml on 2026-05-11 per internal#326
-# (Class-A root: cross-repo `uses:` blocker for Gitea 1.22.6 —
-# feedback_gitea_cross_repo_uses_blocked).
+# Ported from .github/workflows/ci.yml on 2026-05-11 per internal#326.
 #
-# Root cause of the main-red CI on this repo:
+# Historical root cause of the main-red CI on this repo:
 #   The .github/ original used
 #     uses: molecule-ai/molecule-ci/.github/workflows/validate-org-template.yml@main
-#   which Gitea 1.22.6 rejects (DEFAULT_ACTIONS_URL=github → 404 against
+#   which the Gitea version deployed at the time rejected (the runner's
+#   DEFAULT_ACTIONS_URL targeted GitHub, producing a 404 against
 #   the remote repo even though it lives on the same Gitea instance).
 #   Gitea reads .github/ as a fallback when .gitea/ is absent
 #   (reference_per_repo_gitea_vs_github_actions_dir), so the .github/
 #   workflow was firing on Gitea and failing in 1s.
 #
-# Fix shape: inline the validation logic directly. The canonical
+# Current Gitea accepts the reusable-workflow syntax, but cross-repository
+# `workflow_call` consumers can still finish green with zero executed steps
+# (tracked in molecule-ai/internal#1000). Keep this executable inline job until
+# that issue is resolved. The canonical
 # validator in molecule-ai/molecule-ci already self-clones into the
 # runner via a direct HTTPS `git clone` step (validate-org-template.yml
 # does this verbatim) — so the inline port is just "do that clone +
@@ -50,6 +52,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Verify retired-template documentation
+        run: |
+          grep -Fq '> **Retired:**' README.md
+          if grep -Eq 'github://Molecule-AI|Select this template from' README.md; then
+            echo '::error::README reintroduced an unsupported install path'
+            exit 1
+          fi
       # Canonical validator script lives in molecule-ci, fetched fresh
       # on every run. Anonymous fetch of the public molecule-ci repo —
       # no token needed; no actions/checkout cross-repo idiosyncrasies.

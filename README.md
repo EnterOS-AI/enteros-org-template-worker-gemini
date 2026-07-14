@@ -1,23 +1,22 @@
-# template-molecule-worker-gemini
+# molecule-worker-gemini (retired)
 
-Molecule AI org template — deploys a full organizational hierarchy of agent workspaces.
+> **Retired:** this template was removed from the Molecule AI template
+> registry by control-plane migration
+> [031_remove_dropped_runtimes](https://git.moleculesai.app/molecule-ai/molecule-controlplane/src/branch/main/migrations/031_remove_dropped_runtimes.up.sql).
+> It is not available in the Canvas and is not supported for new
+> organizations. The repository remains only as a historical schema-v1
+> reference; do not install or deploy it.
 
-## Usage
-
-### In Molecule AI canvas
-Select this template from the "Org Templates" section when setting up a new organization.
-
-### From a URL (community install)
-```
-github://Molecule-AI/template-molecule-worker-gemini
-```
+The template previously described a full hierarchy of Gemini/deepagents
+workspaces. That runtime combination is outside the maintained runtime set.
 
 ## Structure
 - `org.yaml` — full org definition (workspaces, roles, plugins, schedules, channels)
 - Per-role directories contain `system-prompt.md` files for each workspace role.
 
 ## Schema version
-`template_schema_version: 1` — compatible with Molecule AI platform v1.x.
+`template_schema_version: 1` records the historical template format. It is not
+a statement of compatibility with the current platform.
 
 ## License
 Business Source License 1.1 — © Molecule AI.
