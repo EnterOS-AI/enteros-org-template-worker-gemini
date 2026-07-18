@@ -3,7 +3,7 @@
 # DeepAgents adds: task planning, filesystem, sub-agents, shell execution.
 # ~20x cheaper than Claude Opus, suitable for daily operations.
 #
-# Agent hierarchy, schedules, channels, and per-agent initial prompts are
+# Agent hierarchy, schedules, and per-agent initial prompts are
 # kept in sync with molecule-dev. System prompts are runtime-agnostic and
 # shared between both orgs (per-workspace files_dir).
 
@@ -40,14 +40,6 @@ workspaces:
     files_dir: pm
     workspace_dir: /Users/hongming/Documents/GitHub/molecule-monorepo
     canvas: { x: 400, y: 50 }
-    # Auto-link Telegram so the user can talk to PM directly from Telegram.
-    # Bot token + chat ID come from pm/.env (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID).
-    channels:
-      - type: telegram
-        config:
-          bot_token: ${TELEGRAM_BOT_TOKEN}
-          chat_id: ${TELEGRAM_CHAT_ID}
-        enabled: true
     initial_prompt: |
       You just started as PM. Set up silently — do NOT contact agents yet.
       1. The repo is already mounted at /workspace — no need to clone

@@ -11,8 +11,12 @@ The template previously described a full hierarchy of Gemini/deepagents
 workspaces. That runtime combination is outside the maintained runtime set.
 
 ## Structure
-- `org.yaml` — full org definition (workspaces, roles, plugins, schedules, channels)
+- `org.yaml` — historical org definition (workspaces, roles, plugins, schedules)
 - Per-role directories contain `system-prompt.md` files for each workspace role.
+
+The retained reference contains no native `channels:` workspace field. Current
+channel providers are SDK plugins and are not configured through org-template
+YAML.
 
 ## Schema version
 `template_schema_version: 1` records the historical template format. It is not

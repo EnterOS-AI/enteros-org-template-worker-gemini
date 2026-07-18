@@ -70,6 +70,10 @@ jobs:
           cache: "pip"
           cache-dependency-path: .molecule-ci-canonical/.molecule-ci/scripts/requirements.txt
       - run: pip install pyyaml jsonschema -q
+      - name: Enforce native-channel tombstone
+        run: |
+          python3 -m unittest scripts/test_no_native_channels.py
+          python3 scripts/check_no_native_channels.py
       - run: python3 .molecule-ci-canonical/.molecule-ci/scripts/validate-org-template.py
       - name: Check for secrets
         run: |
